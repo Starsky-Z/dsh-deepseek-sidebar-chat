@@ -1,0 +1,15 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4.5" y="6.5" width="27" height="23" rx="6" fill="url(#dsw-icon-bg)"/>
+  <path d="M10.5 15.5H21.5" stroke="#F5F8FF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10.5 20H18.5" stroke="#F5F8FF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M15.5 25.5L11.5 29L11 25.1" fill="#2E7CF6"/>
+  <circle cx="26" cy="12" r="2" fill="#B7D3FF"/>
+  <circle cx="26" cy="17.5" r="2" fill="#B7D3FF"/>
+  <circle cx="26" cy="23" r="2" fill="#B7D3FF"/>
+  <defs>
+    <linearGradient id="dsw-icon-bg" x1="8" y1="7" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B8BFF"/>
+      <stop offset="1" stop-color="#2559D9"/>
+    </linearGradient>
+  </defs>
+</svg>

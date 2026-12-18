@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek web chat",
+    "description": "Opens DeepSeek web chat in the right Sidebar, with session context import by turn (reasoning and tool activity removed), workspace file upload, and one-click import of the last web reply into the workspace composer."
+  }
+}
