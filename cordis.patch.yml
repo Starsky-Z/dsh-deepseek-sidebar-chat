@@ -1,3 +1,3 @@
 - insert:
-    - id: deepseek-web
-      name: '@local/dsh-deepseek-web'
+    - id: deepseek-sidebar-chat
+      name: '@Starsky-Z/dsh-deepseek-sidebar-chat'

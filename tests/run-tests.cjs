@@ -14,7 +14,7 @@ const fakeWindow = {
   },
 };
 new Function('window', clientSource)(fakeWindow);
-assert.equal(spec.id, '@local/dsh-deepseek-web');
+assert.equal(spec.id, '@Starsky-Z/dsh-deepseek-sidebar-chat');
 const React = new Proxy({}, {
   get(target, property) {
     if (property === 'createElement') return () => null;

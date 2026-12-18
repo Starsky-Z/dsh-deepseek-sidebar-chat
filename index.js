@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { isAbsolute, resolve } from 'node:path';
 
 // Keep ROUTE_PATH in sync with client.js.
-const ROUTE_PATH = '/api/deepseek-web/session';
+const ROUTE_PATH = '/api/deepseek-sidebar-chat/session';
 const CHAT_SCOPE = 'dsh-deepseek-chat';
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -169,5 +169,5 @@ export function apply(ctx) {
     path: ROUTE_PATH,
     auth: 'required',
     handler: (req, res) => handleSessionRequest(ctx, req, res),
-  }), 'deepseek-web: website session route');
+  }), 'deepseek-sidebar-chat: website session route');
 }

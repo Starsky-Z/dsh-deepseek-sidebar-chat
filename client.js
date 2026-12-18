@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-deepseek-web',
+  id: '@Starsky-Z/dsh-deepseek-sidebar-chat',
   factory(require) {
     const React = require('react');
     const ReactDOM = require('react-dom');
@@ -8,17 +8,17 @@ window.__ModuleLoader__.load({
     const createPortal = ReactDOM.createPortal;
 
     const NS = 'deepseekWeb';
-    const TAB_ID = '@local/dsh-deepseek-web';
-    const TAB_KIND = 'deepseek-web';
+    const TAB_ID = '@Starsky-Z/dsh-deepseek-sidebar-chat';
+    const TAB_KIND = 'deepseek-sidebar-chat';
     const DEEPSEEK_URL = 'https://chat.deepseek.com/';
     const SESSION_MARKDOWN_ROUTE = '/api/session.markdown';
     // Keep this route in sync with ROUTE_PATH in index.js.
-    const WEBSITE_SESSION_ROUTE = '/api/deepseek-web/session';
+    const WEBSITE_SESSION_ROUTE = '/api/deepseek-sidebar-chat/session';
     // Wire protocol version expected by the dsh-deepseek-chat remote endpoint.
     const DSH_DEEPSEEK_CHAT_PROTOCOL_VERSION = '0.3.0';
-    const AUTO_OPEN_KEY = 'dsh-deepseek-web.auto-opened.v1';
+    const AUTO_OPEN_KEY = 'dsh-deepseek-sidebar-chat.auto-opened.v1';
     const SHARED_WEBSITE_KEY_PREFIX = 'dsh-deepseek-chat:website:';
-    const PLUGIN_WEBSITE_KEY = 'plugin:@local/dsh-deepseek-web:website';
+    const PLUGIN_WEBSITE_KEY = 'plugin:@Starsky-Z/dsh-deepseek-sidebar-chat:website';
     const MAX_FILE_BYTES = 32 * 1024 * 1024;
     const MAX_FOLDER_UPLOAD_FILES = 50;
     const UPLOAD_CHUNK_BYTES = 512 * 1024;
@@ -3450,7 +3450,7 @@ window.__ModuleLoader__.load({
         }
       }
 
-      return h('div', { className: 'dsw-root', 'data-dsw-deepseek-web': '' },
+      return h('div', { className: 'dsw-root', 'data-dsw-deepseek-sidebar-chat': '' },
         stage,
         toast
           ? h('div', {
@@ -3490,7 +3490,7 @@ window.__ModuleLoader__.load({
     function useFloatTabInfo() {
       return FLOAT_TAB_INFO;
     }
-    const FLOAT_RECT_KEY = 'dsh.deepseek-web.float.rect.v1';
+    const FLOAT_RECT_KEY = 'dsh.deepseek-sidebar-chat.float.rect.v1';
     const FLOAT_MIN_WIDTH = 280;
     const FLOAT_MIN_HEIGHT = 220;
 
@@ -3549,7 +3549,7 @@ window.__ModuleLoader__.load({
       }, layout);
     }
 
-    const FLOAT_FAB_KEY = 'dsh.deepseek-web.float.actions.v2';
+    const FLOAT_FAB_KEY = 'dsh.deepseek-sidebar-chat.float.actions.v2';
     const FLOAT_FAB_WIDTH = 160;
     const FLOAT_FAB_HEIGHT = 46;
     const FLOAT_FAB_MARGIN = 8;
@@ -4135,17 +4135,17 @@ window.__ModuleLoader__.load({
           for (const waiter of Array.from(sharedChatWaiters)) waiter(sharedChatRemote);
           scope.effect(() => () => {
             if (sharedChatRemote === scope.remote) sharedChatRemote = null;
-          }, 'deepseek-web: shared DeepSeek Chat remote');
+          }, 'deepseek-sidebar-chat: shared DeepSeek Chat remote');
         });
       }
       ctx.effect(() => {
         const style = document.createElement('style');
-        style.dataset.dshPlugin = '@local/dsh-deepseek-web';
+        style.dataset.dshPlugin = '@Starsky-Z/dsh-deepseek-sidebar-chat';
         style.textContent = CSS_TEXT;
         document.head.append(style);
         return () => style.remove();
-      }, 'deepseek-web: styles');
-      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'deepseek-web: dictionaries');
+      }, 'deepseek-sidebar-chat: styles');
+      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'deepseek-sidebar-chat: dictionaries');
       ctx.effect(() => ctx.sidebarRightTabs.register({
         id: TAB_ID,
         kind: TAB_KIND,
@@ -4159,33 +4159,33 @@ window.__ModuleLoader__.load({
           description: () => t('guide.description'),
           icon: GuideChatIcon,
         }],
-      }), 'deepseek-web: tab type');
+      }), 'deepseek-sidebar-chat: tab type');
       ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
         name: 'sidebar.right.pane.tab',
         key: TAB_ID,
         locale: NS,
         inject: sessionId => ({ api: createTabApi(ctx, sessionId, browser, resolveSharedAuthorization, sharedWebsite) }),
-      }, DeepSeekTab)), 'deepseek-web: tab body');
+      }, DeepSeekTab)), 'deepseek-sidebar-chat: tab body');
       ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({
         name: 'sidebar.right.pane.tab.title',
         key: TAB_ID,
         locale: NS,
-      }, DswTitle)), 'deepseek-web: tab title');
+      }, DswTitle)), 'deepseek-sidebar-chat: tab title');
 
       if (browser !== undefined) {
         ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay',
-          id: 'deepseek-web-float',
+          id: 'deepseek-sidebar-chat-float',
           order: 10,
           locale: NS,
-        }, DeepSeekFloatOverlay)), 'deepseek-web: floating overlay');
+        }, DeepSeekFloatOverlay)), 'deepseek-sidebar-chat: floating overlay');
         ctx.effect(() => ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({
           name: 'conversation.session.header.utilities',
-          id: 'deepseek-web-float',
+          id: 'deepseek-sidebar-chat-float',
           order: -3,
           locale: NS,
           inject: sessionId => ({ floatApi: createTabApi(ctx, sessionId, browser, resolveSharedAuthorization, sharedWebsite) }),
-        }, DeepSeekFloatHeaderTrigger)), 'deepseek-web: floating trigger');
+        }, DeepSeekFloatHeaderTrigger)), 'deepseek-sidebar-chat: floating trigger');
         ctx.effect(() => {
           let opened = false;
           let stop = null;
@@ -4216,7 +4216,7 @@ window.__ModuleLoader__.load({
             if (stop) stop();
             if (timer !== null) clearTimeout(timer);
           };
-        }, 'deepseek-web: first open');
+        }, 'deepseek-sidebar-chat: first open');
       }
     }
 
