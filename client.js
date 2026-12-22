@@ -11,6 +11,16 @@ window.__ModuleLoader__.load({
     const TAB_ID = '@Starsky-Z/dsh-deepseek-sidebar-chat';
     const TAB_KIND = 'deepseek-sidebar-chat';
     const DEEPSEEK_URL = 'https://chat.deepseek.com/';
+    // DeepSeek 网页端检测 UA 中的 Electron 标记后会弹出“使用环境异常”提示，这里仅移除该标记。
+    const GUEST_USER_AGENT = (() => {
+      try {
+        const raw = String((globalThis.navigator && globalThis.navigator.userAgent) || '');
+        const cleaned = raw.replace(/\s*Electron\/[^\s]+/gi, '').trim();
+        return cleaned && !/electron/i.test(cleaned) ? cleaned : raw;
+      } catch {
+        return '';
+      }
+    })();
     const SESSION_MARKDOWN_ROUTE = '/api/session.markdown';
     // Keep this route in sync with ROUTE_PATH in index.js.
     const WEBSITE_SESSION_ROUTE = '/api/deepseek-sidebar-chat/session';
@@ -2684,6 +2694,9 @@ window.__ModuleLoader__.load({
           bootstrapped = true;
           clearTimeout(readyTimer);
           setWebState(prev => ({ ...prev, loading: true, error: null }));
+          try {
+            if (GUEST_USER_AGENT && typeof element.setUserAgent === 'function') element.setUserAgent(GUEST_USER_AGENT);
+          } catch {}
           Promise.resolve(element.loadURL(DEEPSEEK_URL)).catch(error => {
             if (signal.aborted) return;
             if (error && error.code === 'ERR_ABORTED') return;
@@ -3294,6 +3307,7 @@ window.__ModuleLoader__.load({
           className: 'dsw-webview',
           name: reservation.lease,
           partition: reservation.partition,
+          useragent: GUEST_USER_AGENT || undefined,
           src: 'about:blank#' + reservation.lease,
           allowpopups: '',
           'aria-label': t('web.aria'),

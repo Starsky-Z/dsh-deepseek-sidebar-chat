@@ -1,6 +1,6 @@
 {
   "name": "@Starsky-Z/dsh-deepseek-sidebar-chat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "DeepSeek web chat in the right Sidebar with session context, workspace file, and last-reply import.",
   "type": "module",
